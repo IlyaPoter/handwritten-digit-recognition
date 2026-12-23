@@ -1,0 +1,101 @@
+
+PRAGMA foreign_keys=ON;
+CREATE TABLE images (image_id INTEGER PRIMARY KEY, source_index INTEGER NOT NULL UNIQUE);
+CREATE TABLE digit_labels (image_id INTEGER PRIMARY KEY REFERENCES images(image_id),
+    digit INTEGER NOT NULL CHECK(digit BETWEEN 0 AND 9));
+CREATE TABLE pixels (image_id INTEGER NOT NULL REFERENCES images(image_id),
+    row_i INTEGER NOT NULL CHECK(row_i BETWEEN 0 AND 7),
+    col_i INTEGER NOT NULL CHECK(col_i BETWEEN 0 AND 7),
+    intensity INTEGER NOT NULL CHECK(intensity BETWEEN 0 AND 16),
+    PRIMARY KEY(image_id,row_i,col_i));
+
+
+CREATE VIEW v_digit_features AS
+SELECT i.image_id,
+    AVG(1.0*p.intensity) AS ink_mean,
+    AVG(CASE WHEN p.intensity>0 THEN 1.0 ELSE 0.0 END) AS ink_fraction,
+    AVG(CASE WHEN p.row_i BETWEEN 2 AND 5 AND p.col_i BETWEEN 2 AND 5 THEN 1.0*p.intensity END) AS center_mean,
+    AVG(CASE WHEN p.col_i IN (0,1,6,7) THEN 1.0*p.intensity END) AS outer_cols_mean,
+    AVG(CASE WHEN p.row_i<4 THEN 1.0*p.intensity END) AS top_mean,
+    AVG(CASE WHEN p.row_i>=4 THEN 1.0*p.intensity END) AS bottom_mean,
+    AVG(CASE WHEN p.row_i<4 THEN 1.0*p.intensity END)-AVG(CASE WHEN p.row_i>=4 THEN 1.0*p.intensity END) AS top_bottom_delta,
+    AVG(CASE WHEN p.col_i<4 THEN 1.0*p.intensity END)-AVG(CASE WHEN p.col_i>=4 THEN 1.0*p.intensity END) AS left_right_delta,
+    SUM(1.0*p.col_i*p.intensity)/NULLIF(SUM(p.intensity),0) AS center_x,
+    SUM(1.0*p.row_i*p.intensity)/NULLIF(SUM(p.intensity),0) AS center_y,
+    AVG(1.0*ABS(p.intensity-q.intensity)) AS mirror_error,
+    AVG(CASE WHEN p.row_i IN (0,7) THEN 1.0*p.intensity END) AS edge_rows_mean,
+    MAX(p.intensity) AS peak_intensity
+FROM images AS i
+JOIN pixels AS p ON i.image_id=p.image_id
+JOIN pixels AS q ON q.image_id=p.image_id AND q.row_i=p.row_i AND q.col_i=7-p.col_i
+GROUP BY i.image_id;
+
+CREATE VIEW v_pixel_features AS SELECT image_id,
+    MAX(CASE WHEN row_i=0 AND col_i=0 THEN intensity END) AS p00,
+    MAX(CASE WHEN row_i=0 AND col_i=1 THEN intensity END) AS p01,
+    MAX(CASE WHEN row_i=0 AND col_i=2 THEN intensity END) AS p02,
+    MAX(CASE WHEN row_i=0 AND col_i=3 THEN intensity END) AS p03,
+    MAX(CASE WHEN row_i=0 AND col_i=4 THEN intensity END) AS p04,
+    MAX(CASE WHEN row_i=0 AND col_i=5 THEN intensity END) AS p05,
+    MAX(CASE WHEN row_i=0 AND col_i=6 THEN intensity END) AS p06,
+    MAX(CASE WHEN row_i=0 AND col_i=7 THEN intensity END) AS p07,
+    MAX(CASE WHEN row_i=1 AND col_i=0 THEN intensity END) AS p10,
+    MAX(CASE WHEN row_i=1 AND col_i=1 THEN intensity END) AS p11,
+    MAX(CASE WHEN row_i=1 AND col_i=2 THEN intensity END) AS p12,
+    MAX(CASE WHEN row_i=1 AND col_i=3 THEN intensity END) AS p13,
+    MAX(CASE WHEN row_i=1 AND col_i=4 THEN intensity END) AS p14,
+    MAX(CASE WHEN row_i=1 AND col_i=5 THEN intensity END) AS p15,
+    MAX(CASE WHEN row_i=1 AND col_i=6 THEN intensity END) AS p16,
+    MAX(CASE WHEN row_i=1 AND col_i=7 THEN intensity END) AS p17,
+    MAX(CASE WHEN row_i=2 AND col_i=0 THEN intensity END) AS p20,
+    MAX(CASE WHEN row_i=2 AND col_i=1 THEN intensity END) AS p21,
+    MAX(CASE WHEN row_i=2 AND col_i=2 THEN intensity END) AS p22,
+    MAX(CASE WHEN row_i=2 AND col_i=3 THEN intensity END) AS p23,
+    MAX(CASE WHEN row_i=2 AND col_i=4 THEN intensity END) AS p24,
+    MAX(CASE WHEN row_i=2 AND col_i=5 THEN intensity END) AS p25,
+    MAX(CASE WHEN row_i=2 AND col_i=6 THEN intensity END) AS p26,
+    MAX(CASE WHEN row_i=2 AND col_i=7 THEN intensity END) AS p27,
+    MAX(CASE WHEN row_i=3 AND col_i=0 THEN intensity END) AS p30,
+    MAX(CASE WHEN row_i=3 AND col_i=1 THEN intensity END) AS p31,
+    MAX(CASE WHEN row_i=3 AND col_i=2 THEN intensity END) AS p32,
+    MAX(CASE WHEN row_i=3 AND col_i=3 THEN intensity END) AS p33,
+    MAX(CASE WHEN row_i=3 AND col_i=4 THEN intensity END) AS p34,
+    MAX(CASE WHEN row_i=3 AND col_i=5 THEN intensity END) AS p35,
+    MAX(CASE WHEN row_i=3 AND col_i=6 THEN intensity END) AS p36,
+    MAX(CASE WHEN row_i=3 AND col_i=7 THEN intensity END) AS p37,
+    MAX(CASE WHEN row_i=4 AND col_i=0 THEN intensity END) AS p40,
+    MAX(CASE WHEN row_i=4 AND col_i=1 THEN intensity END) AS p41,
+    MAX(CASE WHEN row_i=4 AND col_i=2 THEN intensity END) AS p42,
+    MAX(CASE WHEN row_i=4 AND col_i=3 THEN intensity END) AS p43,
+    MAX(CASE WHEN row_i=4 AND col_i=4 THEN intensity END) AS p44,
+    MAX(CASE WHEN row_i=4 AND col_i=5 THEN intensity END) AS p45,
+    MAX(CASE WHEN row_i=4 AND col_i=6 THEN intensity END) AS p46,
+    MAX(CASE WHEN row_i=4 AND col_i=7 THEN intensity END) AS p47,
+    MAX(CASE WHEN row_i=5 AND col_i=0 THEN intensity END) AS p50,
+    MAX(CASE WHEN row_i=5 AND col_i=1 THEN intensity END) AS p51,
+    MAX(CASE WHEN row_i=5 AND col_i=2 THEN intensity END) AS p52,
+    MAX(CASE WHEN row_i=5 AND col_i=3 THEN intensity END) AS p53,
+    MAX(CASE WHEN row_i=5 AND col_i=4 THEN intensity END) AS p54,
+    MAX(CASE WHEN row_i=5 AND col_i=5 THEN intensity END) AS p55,
+    MAX(CASE WHEN row_i=5 AND col_i=6 THEN intensity END) AS p56,
+    MAX(CASE WHEN row_i=5 AND col_i=7 THEN intensity END) AS p57,
+    MAX(CASE WHEN row_i=6 AND col_i=0 THEN intensity END) AS p60,
+    MAX(CASE WHEN row_i=6 AND col_i=1 THEN intensity END) AS p61,
+    MAX(CASE WHEN row_i=6 AND col_i=2 THEN intensity END) AS p62,
+    MAX(CASE WHEN row_i=6 AND col_i=3 THEN intensity END) AS p63,
+    MAX(CASE WHEN row_i=6 AND col_i=4 THEN intensity END) AS p64,
+    MAX(CASE WHEN row_i=6 AND col_i=5 THEN intensity END) AS p65,
+    MAX(CASE WHEN row_i=6 AND col_i=6 THEN intensity END) AS p66,
+    MAX(CASE WHEN row_i=6 AND col_i=7 THEN intensity END) AS p67,
+    MAX(CASE WHEN row_i=7 AND col_i=0 THEN intensity END) AS p70,
+    MAX(CASE WHEN row_i=7 AND col_i=1 THEN intensity END) AS p71,
+    MAX(CASE WHEN row_i=7 AND col_i=2 THEN intensity END) AS p72,
+    MAX(CASE WHEN row_i=7 AND col_i=3 THEN intensity END) AS p73,
+    MAX(CASE WHEN row_i=7 AND col_i=4 THEN intensity END) AS p74,
+    MAX(CASE WHEN row_i=7 AND col_i=5 THEN intensity END) AS p75,
+    MAX(CASE WHEN row_i=7 AND col_i=6 THEN intensity END) AS p76,
+    MAX(CASE WHEN row_i=7 AND col_i=7 THEN intensity END) AS p77
+FROM pixels GROUP BY image_id;
+
+-- Запрос выгрузки
+SELECT f.*, p.p00, p.p01, p.p02, p.p03, p.p04, p.p05, p.p06, p.p07, p.p10, p.p11, p.p12, p.p13, p.p14, p.p15, p.p16, p.p17, p.p20, p.p21, p.p22, p.p23, p.p24, p.p25, p.p26, p.p27, p.p30, p.p31, p.p32, p.p33, p.p34, p.p35, p.p36, p.p37, p.p40, p.p41, p.p42, p.p43, p.p44, p.p45, p.p46, p.p47, p.p50, p.p51, p.p52, p.p53, p.p54, p.p55, p.p56, p.p57, p.p60, p.p61, p.p62, p.p63, p.p64, p.p65, p.p66, p.p67, p.p70, p.p71, p.p72, p.p73, p.p74, p.p75, p.p76, p.p77, l.digit FROM v_digit_features f JOIN v_pixel_features p ON p.image_id=f.image_id JOIN digit_labels l ON l.image_id=f.image_id ORDER BY f.image_id;

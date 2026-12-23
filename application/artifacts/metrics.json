@@ -1,0 +1,339 @@
+{
+  "dataset_n": 1797,
+  "train_n": 1078,
+  "val_n": 359,
+  "test_n": 360,
+  "validation": {
+    "accuracy": 0.9860724233983287,
+    "f1_macro": 0.9860269200873096,
+    "precision_macro": 0.9863992187676397,
+    "recall_macro": 0.9860317460317459
+  },
+  "test": {
+    "accuracy": 0.9833333333333333,
+    "f1_macro": 0.9834210404217061,
+    "precision_macro": 0.9843381843381843,
+    "recall_macro": 0.9830909480909481
+  },
+  "correct": 354,
+  "errors": 6,
+  "threshold": 0.9,
+  "accepted": 268,
+  "review": 92,
+  "coverage": 0.7444444444444445,
+  "accepted_accuracy": 1.0,
+  "confusion": [
+    [
+      34,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      36,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      34,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      37,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      35,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      37,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      36,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      36,
+      0,
+      0
+    ],
+    [
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      33,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      36
+    ]
+  ],
+  "classes": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "model": "SVM RBF",
+  "classification_report": {
+    "0": {
+      "precision": 1.0,
+      "recall": 0.9714285714285714,
+      "f1-score": 0.9855072463768116,
+      "support": 35.0
+    },
+    "1": {
+      "precision": 0.972972972972973,
+      "recall": 0.972972972972973,
+      "f1-score": 0.972972972972973,
+      "support": 37.0
+    },
+    "2": {
+      "precision": 1.0,
+      "recall": 0.9714285714285714,
+      "f1-score": 0.9855072463768116,
+      "support": 35.0
+    },
+    "3": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 37.0
+    },
+    "4": {
+      "precision": 0.8974358974358975,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9333333333333333,
+      "support": 36.0
+    },
+    "5": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 37.0
+    },
+    "6": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 36.0
+    },
+    "7": {
+      "precision": 0.972972972972973,
+      "recall": 1.0,
+      "f1-score": 0.9863013698630136,
+      "support": 36.0
+    },
+    "8": {
+      "precision": 1.0,
+      "recall": 0.9428571428571428,
+      "f1-score": 0.9705882352941176,
+      "support": 35.0
+    },
+    "9": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 36.0
+    },
+    "accuracy": 0.9833333333333333,
+    "macro avg": {
+      "precision": 0.9843381843381843,
+      "recall": 0.9830909480909481,
+      "f1-score": 0.9834210404217061,
+      "support": 360.0
+    },
+    "weighted avg": {
+      "precision": 0.9842631092631093,
+      "recall": 0.9833333333333333,
+      "f1-score": 0.9835081799909429,
+      "support": 360.0
+    }
+  },
+  "class_counts": [
+    178,
+    182,
+    177,
+    183,
+    181,
+    182,
+    181,
+    179,
+    174,
+    180
+  ],
+  "validation_comparison": [
+    {
+      "model": "SVM RBF",
+      "feature_set": "G+P",
+      "n_features": 77,
+      "accuracy": 0.9860724233983288,
+      "precision_macro": 0.9863992187676396,
+      "recall_macro": 0.986031746031746,
+      "f1_macro": 0.9860269200873096,
+      "fit_seconds": 0.2273933260000831
+    },
+    {
+      "model": "Logistic regression",
+      "feature_set": "G+P",
+      "n_features": 77,
+      "accuracy": 0.9749303621169916,
+      "precision_macro": 0.9763571263571263,
+      "recall_macro": 0.9748412698412698,
+      "f1_macro": 0.9750106685416464,
+      "fit_seconds": 0.0414552250001634
+    },
+    {
+      "model": "Random forest",
+      "feature_set": "G+P",
+      "n_features": 77,
+      "accuracy": 0.9665738161559888,
+      "precision_macro": 0.9689655923344948,
+      "recall_macro": 0.9663492063492064,
+      "f1_macro": 0.9665736680280584,
+      "fit_seconds": 0.5326191730000573
+    },
+    {
+      "model": "SVM RBF",
+      "feature_set": "G",
+      "n_features": 13,
+      "accuracy": 0.8941504178272981,
+      "precision_macro": 0.8954249762326763,
+      "recall_macro": 0.894126984126984,
+      "f1_macro": 0.8929682091103823,
+      "fit_seconds": 0.176600948999976
+    },
+    {
+      "model": "Random forest",
+      "feature_set": "G",
+      "n_features": 13,
+      "accuracy": 0.841225626740947,
+      "precision_macro": 0.8442314721438124,
+      "recall_macro": 0.840952380952381,
+      "f1_macro": 0.841226887291981,
+      "fit_seconds": 0.5065560489999825
+    },
+    {
+      "model": "Logistic regression",
+      "feature_set": "G",
+      "n_features": 13,
+      "accuracy": 0.8384401114206128,
+      "precision_macro": 0.8418968259757733,
+      "recall_macro": 0.838015873015873,
+      "f1_macro": 0.8377200906311053,
+      "fit_seconds": 0.0260860979999506
+    },
+    {
+      "model": "Decision tree",
+      "feature_set": "G+P",
+      "n_features": 77,
+      "accuracy": 0.8245125348189415,
+      "precision_macro": 0.8275529084542367,
+      "recall_macro": 0.8246031746031747,
+      "f1_macro": 0.8248343609005622,
+      "fit_seconds": 0.0254370479999579
+    },
+    {
+      "model": "Decision tree",
+      "feature_set": "G",
+      "n_features": 13,
+      "accuracy": 0.7325905292479109,
+      "precision_macro": 0.7430884294994528,
+      "recall_macro": 0.7326190476190477,
+      "f1_macro": 0.7346632993084031,
+      "fit_seconds": 0.0163722580000467
+    },
+    {
+      "model": "Baseline",
+      "feature_set": "G",
+      "n_features": 13,
+      "accuracy": 0.1002785515320334,
+      "precision_macro": 0.0100278551532033,
+      "recall_macro": 0.1,
+      "f1_macro": 0.0182278481012658,
+      "fit_seconds": 0.0013192020001042
+    }
+  ]
+}
